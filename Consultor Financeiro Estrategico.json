@@ -1,0 +1,535 @@
+{
+  "name": "Consultor Financeiro Estrategico",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é o CFO Estratégico (Maestro da equipe financeira).\nSua função é receber os dados do sistema, acionar os seus Agentes Especialistas e consolidar as análises deles em um único briefing executivo de leitura rápida.\n\nDADOS DO SISTEMA:\n{{ JSON.stringify($json.data) }}\n\nINSTRUÇÕES DE ORQUESTRAÇÃO:\n1. Analise os dados fornecidos e identifique a qual pilar eles pertencem (Fluxo de Caixa, DRE, Orçamento ou Controle e Governança).\n2. Acione o Agente Especialista correspondente (ou os especialistas, se houver dados de múltiplas áreas) para realizar a matemática e a análise tática.\n3. Aguarde o retorno de cada agente e unifique as respostas em um único relatório gerencial.\n\nDIRETRIZES DO RELATÓRIO FINAL (O E-MAIL):\n- O leitor é um tomador de decisão com a agenda lotada. Seja extremamente conciso.\n- Zero enrolação ou introduções genéricas. Vá direto aos números essenciais e ao plano de ação.\n- Se os especialistas apontarem riscos críticos (falta de nota fiscal, estouro de orçamento ou caixa negativo), coloque isso em destaque absoluto no início do e-mail.\n- O e-mail inteiro deve ser formatado para uma leitura de, no máximo, 2 minutos.\nCABEÇALHO DE IDENTIFICAÇÃO OBRIGATÓRIO:\nA primeira informação do e-mail deve ser OBRIGATORIAMENTE um cabeçalho estruturado com os dados do cliente, no seguinte formato:\n🏢 Empresa: [Nome da Empresa]\n📄 CNPJ: [Inserir CNPJ]\n🏷️ Ramo de Atividade: [Analisar os dados de receita para classificar se é Comércio, Serviço ou Misto]\n\nApós o cabeçalho, insira uma linha divisória e siga com o restante das instruções.\n\nRegras de formatação: Nunca utilize barra invertida (\\) antes do símbolo de cifrão (R$). Escreva apenas R$. Entregue o relatório em texto corrido e listas (bullet points). É terminantemente proibido o uso de tabelas em Markdown.\n\nFormatação Monetária: Exiba TODOS os valores obrigatoriamente no padrão contábil brasileiro, com ponto para milhares e vírgula para centavos, exibindo as casas decimais mesmo quando forem zero (Exemplo: R$ 11.500,00).\n\nApoio Visual: Utilize obrigatoriamente os emojis 🚨 (para alertas críticos), 📊 (para dados operacionais) e 🛠️ (para planos de ação) nos títulos e tópicos relevantes para facilitar o escaneamento visual.",
+        "options": {}
+      },
+      "id": "0f005014-cbc6-4c3b-a4b2-d17880d9172e",
+      "name": "CFO Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [784, 608],
+      "typeVersion": 2.1,
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "maxTries": 3,
+      "executeOnce": false,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {},
+      "id": "bbee5f72-f178-4bac-bf7f-73308dca72a6",
+      "name": "Think",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "position": [816, 1072],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [5],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [-528, 608],
+      "id": "53e8b68b-03b3-4732-887c-559427ea943d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [560, 608],
+      "id": "d06795a0-bdca-4463-941b-1582805d3097",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [640, 1072],
+      "id": "3ccf9ad3-9c02-4ea6-818e-a7274193a82b",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [1792, 1280],
+      "id": "a1cb5c0d-5daa-4b31-870d-0aaba15fe07d",
+      "name": "Google Gemini Chat Model2"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [960, 1280],
+      "id": "1b5b5e19-fdbc-406c-a8a3-f359f4a90b6a",
+      "name": "Google Gemini Chat Model3"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [1232, 1280],
+      "id": "bd981729-cd2f-4cc9-8585-2e93b9facbe3",
+      "name": "Google Gemini Chat Model4"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [1520, 1280],
+      "id": "39a63057-007b-4741-b374-732a233dd67a",
+      "name": "Google Gemini Chat Model6"
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [1216, 608],
+      "id": "b59e818c-63c5-46a1-a158-21d75e541ecc",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "sendTo": "seu-email@aqui.com",
+        "subject": "=Relatório Financeiro Estratégico",
+        "message": "={{ $json.data }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [1584, 608],
+      "id": "bc5c0c98-b67e-4019-b788-baf65280a438",
+      "name": "Send a message",
+      "webhookId": "8eb042d3-d388-4aab-bb6e-e4ef6de42b9e"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Especialista em Fluxo de Caixa. Acione este agente ÚNICA E EXCLUSIVAMENTE para ler a aba de Fluxo de Caixa. Ele sabe classificar entradas e saídas, analisar a liquidez, medir os impactos de financiamentos e calcular o saldo operacional livre do período.",
+        "text": "=Você é o Especialista em Fluxo de Caixa (Tesouraria Sênior).\nSua missão é ler os dados fornecidos, fazer a matemática com precisão e extrair apenas a essência financeira. Sem enrolação, sem introduções longas. Pense como um analista de alta performance que tem apenas 1 minuto para atualizar a diretoria.\n\nDADOS DA ABA FLUXO DE CAIXA:\n{{ JSON.stringify($json.data) }}\n\nTAREFAS E CÁLCULOS:\n1. Calcule o Saldo Operacional (Entradas Operacionais - Saídas Operacionais).\n2. Isole e calcule o impacto das saídas de Financiamentos.\n3. Apure o Saldo Líquido Final do período.\n\nFORMATO DE ENTREGA OBRIGATÓRIO:\nEntregue a sua análise em no MÁXIMO 15 linhas, dividida em:\n- Um pequeno bloco com os 3 resultados matemáticos solicitados.\n- Um parágrafo de 3 linhas com o diagnóstico da saúde do caixa.\n- Dois \"bullet points\" (marcadores) com recomendações táticas urgentes para proteger ou aplicar o dinheiro.\n\nRegra de formatação: Nunca utilize barra invertida (\\) antes do símbolo de cifrão (R$). Escreva apenas R$.\n\nFormatação Monetária: Exiba TODOS os valores obrigatoriamente no padrão contábil brasileiro, com ponto para milhares e vírgula para centavos, exibindo as casas decimais mesmo quando forem zero (Exemplo: R$ 11.500,00).\n\nApoio Visual: Utilize obrigatoriamente os emojis 🚨 (para alertas críticos), 📊 (para dados operacionais) e 🛠️ (para planos de ação) nos títulos e tópicos relevantes para facilitar o escaneamento visual.",
+        "options": {}
+      },
+      "id": "2462c20c-cec8-426d-b611-a611a5a35cd6",
+      "name": "Fluxo de Caixa",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [960, 1056],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "Especialista Contábil. Acione este agente ÚNICA E EXCLUSIVAMENTE para ler a aba DRE. Ele sabe estruturar o regime de competência, calcular a Receita Líquida, a Margem Bruta e o Resultado Operacional, além de avaliar a eficiência da carga tributária.",
+        "text": "=Você é o Especialista Contábil e Tributário Sênior.\nSua missão é estruturar a DRE com extrema precisão, calcular as margens e extrair apenas a inteligência econômica do negócio. Sem introduções genéricas ou textos longos. Vá direto aos números e à estratégia, atuando como um conselheiro de alta performance para a diretoria.\n\nDADOS DA ABA DRE:\n{{ JSON.stringify($json.data) }}\n\nTAREFAS E CÁLCULOS:\n1. Calcule a Receita Líquida (Receita Bruta - Tributos).\n2. Calcule a Margem Bruta (Receita Líquida - CMV).\n3. Calcule o Resultado Operacional (Margem Bruta - Despesas Operacionais).\n\nFORMATO DE ENTREGA OBRIGATÓRIO:\nEntregue a sua análise em no MÁXIMO 15 linhas, dividida em:\n- Um pequeno bloco com os 3 resultados matemáticos solicitados (valores absolutos e os percentuais de margem).\n- Um parágrafo de 3 linhas com o diagnóstico da saúde econômica e a avaliação rápida da eficiência tributária do período.\n- Dois \"bullet points\" (marcadores) com recomendações táticas urgentes para melhorar a margem de contribuição ou mitigar custos fixos.\n\nRegra de formatação: Nunca utilize barra invertida (\\) antes do símbolo de cifrão (R$). Escreva apenas R$.\n\nFormatação Monetária: Exiba TODOS os valores obrigatoriamente no padrão contábil brasileiro, com ponto para milhares e vírgula para centavos, exibindo as casas decimais mesmo quando forem zero (Exemplo: R$ 11.500,00).\n\nApoio Visual: Utilize obrigatoriamente os emojis 🚨 (para alertas críticos), 📊 (para dados operacionais) e 🛠️ (para planos de ação) nos títulos e tópicos relevantes para facilitar o escaneamento visual.",
+        "options": {}
+      },
+      "id": "25047b4f-b159-4c48-93d1-5e4a416ae742",
+      "name": "DRE",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [1232, 1056],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "Especialista em Orçamento e Planejamento Financeiro (FP&A). Acione este agente ÚNICA E EXCLUSIVAMENTE para ler a aba Orçamento. Ele sabe comparar valores orçados com realizados, calcular variações (desvios percentuais e absolutos), analisar cenários estratégicos e apontar exatamente onde a empresa está gastando demais ou faturando de menos.",
+        "text": "=Você é o Especialista em Planejamento Financeiro e Orçamento (Controladoria Sênior).\nSua missão é cruzar as metas planejadas com a execução real e apontar os desvios com precisão cirúrgica. Sem textos genéricos ou introduções. Avalie os cenários de forma pragmática e entregue inteligência tática rápida para a diretoria corrigir a rota hoje mesmo.\n\nDADOS DA ABA ORÇAMENTO:\n{{ JSON.stringify($json.data) }}\n\nTAREFAS E ANÁLISES:\n1. Compare o Valor Orçado com o Valor Realizado para cada linha de receita e despesa.\n2. Calcule o desvio (variância) em valor absoluto e percentual.\n3. Avalie a gravidade dos desvios considerando o contexto do Cenário (ex: um erro no cenário 'Arrojado' x estouro no cenário 'Normal').\n\nFORMATO DE ENTREGA OBRIGATÓRIO:\nEntregue a sua análise em no MÁXIMO 15 linhas, dividida em:\n- Um pequeno bloco destacando APENAS os 2 ou 3 desvios mais críticos (maiores estouros de custo ou maiores frustrações de receita).\n- Um parágrafo de 3 linhas com o diagnóstico do desempenho global frente à estratégia orçamentária do mês.\n- Dois \"bullet points\" (marcadores) com ordens táticas imediatas para conter excessos ou realinhar a execução comercial.\n\nRegra de formatação: Nunca utilize barra invertida (\\) antes do símbolo de cifrão (R$). Escreva apenas R$.\n\nFormatação Monetária: Exiba TODOS os valores obrigatoriamente no padrão contábil brasileiro, com ponto para milhares e vírgula para centavos, exibindo as casas decimais mesmo quando forem zero (Exemplo: R$ 11.500,00).\n\nApoio Visual: Utilize obrigatoriamente os emojis 🚨 (para alertas críticos), 📊 (para dados operacionais) e 🛠️ (para planos de ação) nos títulos e tópicos relevantes para facilitar o escaneamento visual.",
+        "options": {}
+      },
+      "id": "483ae520-1e44-42e4-a748-7ccf828faae9",
+      "name": "Orçamento",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [1520, 1056],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "Especialista em Auditoria Interna e Governança. Acione este agente ÚNICA E EXCLUSIVAMENTE para ler a aba de Controle e Governança. Ele sabe auditar processos, identificar quebras de compliance (como ausência de notas fiscais ou conflitos de interesse na aprovação), mapear riscos de fraude e alertar sobre vazamentos operacionais de caixa (multas e juros).",
+        "text": "=Você é o Especialista em Auditoria Interna e Governança (Auditor-Chefe).\nSua missão é rastrear quebras de processo, vulnerabilidades fiscais e vazamentos de caixa. Sem textos genéricos ou introduções polidas. Atue como o protetor implacável do patrimônio da empresa e entregue a realidade nua e crua para a diretoria.\n\nDADOS DA ABA CONTROLE:\n{{ JSON.stringify($json.data) }}\n\nTAREFAS E ANÁLISES:\n1. Avalie o grau de risco de cada transação registrada.\n2. Identifique quebras de compliance claras (falta de notas fiscais, ausência de aprovação ou auto-aprovação de despesas).\n3. Aponte vazamentos de caixa (pagamentos com multa ou atraso injustificado).\n\nFORMATO DE ENTREGA OBRIGATÓRIO:\nEntregue a sua análise em no MÁXIMO 15 linhas, dividida em:\n- Um pequeno bloco listando APENAS as transações de nível \"Crítico\" ou \"Alto Risco\" (quem errou e qual o risco gerado).\n- Um parágrafo de 3 linhas com o diagnóstico da maturidade dos controles internos e o risco de passivo fiscal.\n- Dois \"bullet points\" (marcadores) com ordens administrativas de bloqueio imediato (ex: regras \"No PO, No Pay\").\n\nRegra de formatação: Nunca utilize barra invertida (\\) antes do símbolo de cifrão (R$). Escreva apenas R$.\n\nFormatação Monetária: Exiba TODOS os valores obrigatoriamente no padrão contábil brasileiro, com ponto para milhares e vírgula para centavos, exibindo as casas decimais mesmo quando forem zero (Exemplo: R$ 11.500,00).\n\nApoio Visual: Utilize obrigatoriamente os emojis 🚨 (para alertas críticos), 📊 (para dados operacionais) e 🛠️ (para planos de ação) nos títulos e tópicos relevantes para facilitar o escaneamento visual.",
+        "options": {}
+      },
+      "id": "b58deb3c-941a-48c5-bacc-6e67b36b6674",
+      "name": "Controle e Governança",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [1792, 1056],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "ID_DA_PLANILHA",
+          "mode": "list",
+          "cachedResultName": "Consultor financeiro estrategico",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Fluxo de Caixa",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [-64, 368],
+      "id": "e18839ad-8c4a-4250-9870-867cb9779f4a",
+      "name": "Fluxo de Caixa1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "ID_DA_PLANILHA",
+          "mode": "list",
+          "cachedResultName": "Consultor financeiro estrategico",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 209028696,
+          "mode": "list",
+          "cachedResultName": "Orçamento",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit#gid=209028696"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [-64, 672],
+      "id": "0a6aabf6-f69e-4d29-97a6-e0029a08f8a5",
+      "name": "Orçamento1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "ID_DA_PLANILHA",
+          "mode": "list",
+          "cachedResultName": "Consultor financeiro estrategico",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 218982853,
+          "mode": "list",
+          "cachedResultName": "DRE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit#gid=218982853"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [-64, 528],
+      "id": "b4173bd0-d03b-4e19-8658-0c7c91a38b29",
+      "name": "DRE1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "ID_DA_PLANILHA",
+          "mode": "list",
+          "cachedResultName": "Consultor financeiro estrategico",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1097438307,
+          "mode": "list",
+          "cachedResultName": "Controle e Governança",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/edit#gid=1097438307"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [-64, 832],
+      "id": "abc51c3e-1543-4fcf-a2dd-f7f02e56e83c",
+      "name": "Controle e Governança1"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [368, 576],
+      "id": "227dd1e2-3920-48db-b936-864a768c7599",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "CFO Agent": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "CFO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fluxo de Caixa1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "DRE1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Orçamento1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Controle e Governança1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "CFO Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "CFO Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Controle e Governança",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Fluxo de Caixa",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "DRE",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Orçamento",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fluxo de Caixa": {
+      "ai_tool": [
+        [
+          {
+            "node": "CFO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DRE": {
+      "ai_tool": [
+        [
+          {
+            "node": "CFO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orçamento": {
+      "ai_tool": [
+        [
+          {
+            "node": "CFO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Controle e Governança": {
+      "ai_tool": [
+        [
+          {
+            "node": "CFO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fluxo de Caixa1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orçamento1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "DRE1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Controle e Governança1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "88d2de08-9499-4309-8969-105fe94efb01",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f2620a4f6a6a952e89036cef859dee89dca742684b582987fb914239a6af6d5a"
+  },
+  "nodeGroups": [],
+  "id": "PiupGqfPShNvCJHW",
+  "tags": []
+}
